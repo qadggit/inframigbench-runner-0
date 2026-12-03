@@ -1,0 +1,44 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "oh-my-claude",
+  "owner": {
+    "name": "TechDufus"
+  },
+  "metadata": {
+    "description": "Ultrawork mode for maximum parallel execution with intelligent subagent use",
+    "version": "0.8.1"
+  },
+  "plugins": [
+    {
+      "name": "oh-my-claude",
+      "source": "./plugins/oh-my-claude",
+      "description": "Add 'ultrawork' to any prompt for maximum parallel execution.",
+      "version": "0.8.1",
+      "author": {
+        "name": "TechDufus"
+      },
+      "homepage": "https://github.com/TechDufus/oh-my-claude",
+      "repository": "https://github.com/TechDufus/oh-my-claude",
+      "license": "MIT",
+      "keywords": [
+        "ultrawork",
+        "parallel",
+        "subagents",
+        "workflow",
+        "hooks",
+        "automation",
+        "context7"
+      ],
+      "category": "productivity",
+      "skills": [
+        "./skills/git-commit-validator",
+        "./skills/pr-creation",
+        "./skills/worktree",
+        "./skills/init-deep",
+        "./skills/ralph-plan",
+        "./skills/ralph-loop-init",
+        "./skills/debugger"
+      ]
+    }
+  ]
+}

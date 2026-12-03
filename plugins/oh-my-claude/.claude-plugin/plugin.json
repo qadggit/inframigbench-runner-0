@@ -1,0 +1,27 @@
+{
+  "name": "oh-my-claude",
+  "version": "0.8.1",
+  "description": "Add 'ultrawork' to any prompt for maximum parallel execution.",
+  "author": {
+    "name": "TechDufus",
+    "url": "https://github.com/TechDufus"
+  },
+  "repository": "https://github.com/TechDufus/oh-my-claude",
+  "license": "MIT",
+  "keywords": [
+    "ultrawork",
+    "parallel",
+    "subagents",
+    "workflow",
+    "context7"
+  ],
+  "skills": [
+    "./skills/git-commit-validator",
+    "./skills/pr-creation",
+    "./skills/worktree",
+    "./skills/init-deep",
+    "./skills/ralph-plan",
+    "./skills/ralph-loop-init",
+    "./skills/debugger"
+  ]
+}
