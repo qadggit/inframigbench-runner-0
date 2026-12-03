@@ -1,0 +1,110 @@
+// SPDX-FileCopyrightText: 2025 Weibo, Inc.
+//
+// SPDX-License-Identifier: Apache-2.0
+
+'use client'
+
+import Image from 'next/image'
+import { Bars3Icon } from '@heroicons/react/24/outline'
+
+import { useTranslation } from '@/hooks/useTranslation'
+import { useIsMobile, useIsDesktop } from './hooks/useMediaQuery'
+import TaskTitleDropdown from './TaskTitleDropdown'
+import { TaskDetail } from '@/types/api'
+
+type TopNavigationProps = {
+  activePage?: 'chat' | 'code' | 'wiki' | 'dashboard' | 'devices'
+  variant?: 'with-sidebar' | 'standalone'
+  showLogo?: boolean
+  title?: string
+  titleSuffix?: React.ReactNode // Content to render after the title (e.g., bound knowledge base badge)
+  taskDetail?: TaskDetail | null
+  children?: React.ReactNode
+  onMobileSidebarToggle?: () => void
+  onTaskDeleted?: () => void
+  onMembersChanged?: () => void // Callback to refresh task detail when converted to group chat
+  isSidebarCollapsed?: boolean
+  hideGroupChatOptions?: boolean // Hide group chat management options (e.g., in notebook mode)
+}
+
+export default function TopNavigation({
+  variant = 'standalone',
+  showLogo = false,
+  title,
+  titleSuffix,
+  taskDetail,
+  children,
+  onMobileSidebarToggle,
+  onTaskDeleted,
+  onMembersChanged,
+  isSidebarCollapsed = false,
+  hideGroupChatOptions = false,
+}: TopNavigationProps) {
+  const { t } = useTranslation()
+  const isMobile = useIsMobile()
+  const isDesktop = useIsDesktop()
+
+  // Determine if we should show the hamburger menu
+  const showHamburgerMenu = variant === 'with-sidebar' && !isDesktop && onMobileSidebarToggle
+
+  // Determine if we should show the logo
+  const shouldShowLogo = showLogo || (variant === 'standalone' && !isMobile)
+
+  return (
+    <div
+      className={`relative flex items-center justify-between py-2 sm:py-3 min-h-[44px] bg-base ${
+        isSidebarCollapsed && isDesktop ? 'pl-24 pr-4 sm:pr-6' : 'px-4 sm:px-6'
+      }`}
+    >
+      {/* Left side - Mobile sidebar toggle, Logo, and Title */}
+      <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
+        {showHamburgerMenu && (
+          <button
+            type="button"
+            className="lg:hidden p-2 rounded-md text-text-muted hover:text-text-primary hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary/40 bg-surface border border-border flex-shrink-0"
+            onClick={onMobileSidebarToggle}
+            aria-label={t('common:common.open_sidebar')}
+          >
+            <Bars3Icon className={isMobile ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />
+          </button>
+        )}
+
+        {shouldShowLogo && !showHamburgerMenu && (
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <Image
+              src="/weibo-logo.png"
+              alt="Weibo Logo"
+              width={isMobile ? 20 : 24}
+              height={isMobile ? 20 : 24}
+              className="object-container"
+              priority
+            />
+            {!isMobile && <span className="text-lg font-semibold text-text-primary">Wegent</span>}
+          </div>
+        )}
+
+        {/* Show task title dropdown when in with-sidebar variant */}
+        {variant === 'with-sidebar' && (
+          <TaskTitleDropdown
+            title={title}
+            taskDetail={taskDetail}
+            onTaskDeleted={onTaskDeleted}
+            onMembersChanged={onMembersChanged}
+            hideGroupChatOptions={hideGroupChatOptions}
+          />
+        )}
+
+        {/* Show title as heading when explicitly provided and not in with-sidebar variant */}
+        {title && variant !== 'with-sidebar' && (
+          <h1 className="text-xl font-semibold text-text-primary truncate">{title}</h1>
+        )}
+
+        {/* Title suffix - content rendered after the title (e.g., bound knowledge base badge) */}
+        {titleSuffix}
+      </div>
+
+      {/* Right side - User menu and other controls */}
+      {children && <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">{children}</div>}
+    </div>
+  )
+}

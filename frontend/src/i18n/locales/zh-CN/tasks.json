@@ -1,0 +1,113 @@
+{
+  "access_denied_title": "无访问权限",
+  "access_denied_description": "您没有权限访问此任务。该任务可能已被删除或您没有必要的权限。",
+  "access_denied_go_home": "返回首页",
+  "attachment": {
+    "characters": "字符"
+  },
+  "workbench": {
+    "overview": "概览",
+    "files_changed": "文件变更",
+    "close_panel": "关闭面板",
+    "open_main_menu": "打开主菜单",
+    "waiting_result": "等待任务执行结果...",
+    "loading_states": ["正在加载任务数据...", "正在获取代码变更...", "正在分析执行结果..."],
+    "tips": [
+      "💡 任务完成后会自动生成摘要和变更列表",
+      "⚡ 可以点击提交记录查看每次变更的详情",
+      "🔍 切换到「文件变更」标签可以查看完整的代码差异",
+      "📋 点击提交 ID 可以快速复制到剪贴板",
+      "🎯 工作台会实时显示任务的执行进度和状态",
+      "✨ 展开「原始提示词」可以回顾任务的初始需求"
+    ],
+    "status": {
+      "completed": "已完成",
+      "failed": "失败",
+      "running": "运行中"
+    },
+    "summary": "摘要",
+    "commits": "次提交",
+    "last_updated": "最后更新",
+    "copy_commit_id": "复制完整提交ID",
+    "files": "个文件",
+    "original_prompt": "原始提示词",
+    "no_file_changes": "未检测到文件变更",
+    "no_changes_found": "未找到变更",
+    "file_status": {
+      "new": "新建",
+      "deleted": "已删除",
+      "renamed": "已重命名",
+      "modified": "已修改",
+      "added": "已添加",
+      "removed": "已移除"
+    },
+    "loading_diff": "正在加载代码差异...",
+    "diff_load_failed": "加载差异数据失败",
+    "view_error_details": "查看错误详情",
+    "error_details": "错误详情",
+    "retry": "重试",
+    "diff_error": {
+      "title": "无法加载代码差异",
+      "branch_not_found": "未找到该分支，可能已被删除或重命名。",
+      "access_denied": "访问被拒绝，请检查您的仓库权限。",
+      "server_error": "Git 服务器暂时不可用，请稍后重试。",
+      "network_error": "网络错误，请检查网络连接后重试。",
+      "unknown_error": "加载差异时发生意外错误。",
+      "hint_file_list": "您仍然可以查看下方的文件变更列表。"
+    },
+    "additions": "添加",
+    "deletions": "删除",
+    "expand_all": "全部展开",
+    "collapse_all": "全部收起",
+    "changes": "变更",
+    "loading_diff_message": "加载中...",
+    "no_changes_between_branches": "分支之间未发现变更",
+    "execution_timeline": "执行时间线",
+    "no_repository": "该任务未关联代码仓库"
+  },
+  "thinking": {
+    "execution_completed": "执行完成",
+    "execution_failed": "执行失败",
+    "execution_cancelled": "执行已取消",
+    "tool_actions": {
+      "Read": "读取文件",
+      "Edit": "编辑文件",
+      "Write": "写入文件",
+      "Bash": "执行命令",
+      "Grep": "搜索代码",
+      "Glob": "查找文件",
+      "Task": "执行任务",
+      "WebFetch": "获取网页",
+      "WebSearch": "搜索网络"
+    }
+  },
+  "urlPreview": {
+    "loading": "正在加载链接预览...",
+    "loadFailed": "无法加载链接预览",
+    "openInNewTab": "在新标签页打开",
+    "imageLoadFailed": "图片加载失败",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "rotate": "旋转",
+    "download": "下载",
+    "close": "关闭"
+  },
+  "streaming_wait": {
+    "thinking": "正在思考",
+    "analyzing": "正在深入分析",
+    "generating_response": "请稍候，正在生成回复",
+    "longer_than_usual": "响应时间较长，请耐心等待"
+  },
+  "preserve_executor": {
+    "preserve": "保留环境",
+    "preserved": "已保留",
+    "enabled_title": "已保留执行环境",
+    "enabled_desc": "此任务的执行环境将在任务完成后保留，不会被清理。",
+    "disabled_title": "已启用环境清理",
+    "disabled_desc": "此任务的执行环境将按正常规则清理。",
+    "error_title": "更新失败",
+    "error_desc": "无法更新执行环境保留设置。",
+    "tooltip_preserved": "执行环境已保留，不会被清理",
+    "tooltip_not_preserved": "点击保留执行环境，防止被清理"
+  }
+}

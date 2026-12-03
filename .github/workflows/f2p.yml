@@ -1,0 +1,31 @@
+name: "CI: Executor Build & Dispatch Tests"
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python + uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Install test dependencies
+        run: uv pip install pytest pytest-asyncio
+
+      - name: Run tests (only new file)
+        run: uv run pytest test_executor_cross_platform.py -v
